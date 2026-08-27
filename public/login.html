@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Connexion — Registre de Stock</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body class="login-body">
+  <div class="login-card">
+    <div class="login-brand">
+      <span class="eyebrow">Contrôle des flux d'articles</span>
+      <h1>Registre de Stock</h1>
+    </div>
+    <form id="login-form">
+      <label for="l-nom">Votre nom (pour la traçabilité)</label>
+      <input type="text" id="l-nom" placeholder="Ex : Aïcha" maxlength="40">
+      <label for="l-pass" style="margin-top:12px;">Mot de passe d'accès</label>
+      <input type="password" id="l-pass" placeholder="••••••••" required autofocus>
+      <button type="submit" class="btn btn-rust" style="width:100%;justify-content:center;margin-top:16px;">Entrer dans le registre</button>
+      <div class="error-msg" id="login-error"></div>
+    </form>
+  </div>
+<script>
+document.getElementById('login-form').onsubmit = async (e)=>{
+  e.preventDefault();
+  const nom = document.getElementById('l-nom').value.trim();
+  const password = document.getElementById('l-pass').value;
+  const errEl = document.getElementById('login-error');
+  errEl.textContent = '';
+  try{
+    const r = await fetch('/api/login', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({password, nom}) });
+    const data = await r.json();
+    if(!r.ok){ errEl.textContent = data.error || 'Connexion impossible.'; return; }
+    window.location.href = '/';
+  }catch(err){
+    errEl.textContent = 'Erreur réseau : ' + err.message;
+  }
+};
+</script>
+</body>
+</html>
