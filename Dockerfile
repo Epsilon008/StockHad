@@ -11,6 +11,6 @@ ENV NODE_ENV=production
 ENV PORT=3000
 EXPOSE 3000
 
-VOLUME ["/app/data"]
+#VOLUME ["/app/data"]
 
 CMD ["node", "server.js"]
